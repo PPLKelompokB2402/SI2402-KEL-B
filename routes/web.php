@@ -41,7 +41,7 @@ Route::post('/super-admin/logout', [AuthController::class, 'superAdminLogout'])-
 
 
 /*
-| Portal vendor — PBI-01, 02, 03, 13
+| Portal vendor — PBI-01, 02, 03, US-12
 */
 Route::prefix('vendor')->name('vendor.')->middleware(['auth:web', 'role:vendor'])->group(function () {
     Route::get('/dashboard', [VendorPortalController::class, 'dashboard'])->name('dashboard');
@@ -53,6 +53,8 @@ Route::prefix('vendor')->name('vendor.')->middleware(['auth:web', 'role:vendor']
     Route::get('/portofolio', [VendorPortalController::class, 'portofolio'])->name('portofolio');
     Route::post('/usaha/{vendor}/portofolio', [VendorPortalController::class, 'simpanPortofolio'])->name('portofolio.simpan');
     Route::delete('/portofolio/{portofolio}', [VendorPortalController::class, 'hapusPortofolio'])->name('portofolio.hapus');
+    Route::get('/kalender', [VendorPortalController::class, 'kalender'])->name('kalender');
+    Route::put('/usaha/{vendor}/kalender', [VendorPortalController::class, 'simpanKalender'])->name('kalender.simpan');
 });
 
 /*
@@ -67,21 +69,17 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin'])
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
+    Route::get('/administrator', [AdministratorController::class, 'index'])->name('administrator');
+    Route::post('/administrator', [AdministratorController::class, 'store'])->name('administrator.store');
+    Route::patch('/administrator/{user}/status', [AdministratorController::class, 'ubahStatus'])->name('administrator.status');
 });
 
 /*
-| Portal super admin — US-11 kelola akun administrator (+ kategori)
+| Portal super admin — PBI-11, 12 (+ kategori & audit log)
 */
 Route::prefix('super-admin')->name('super-admin.')->middleware(['auth:super_admin', 'role:super_admin'])->group(function () {
     Route::get('/dashboard', [SuperAdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
-    // US-11 — kelola akun administrator
-    Route::get('/administrator', [AdministratorController::class, 'index'])->name('administrator');
-    Route::post('/administrator', [AdministratorController::class, 'store'])->name('administrator.store');
-    Route::get('/administrator/{user}/edit', [AdministratorController::class, 'edit'])->name('administrator.edit');
-    Route::put('/administrator/{user}', [AdministratorController::class, 'update'])->name('administrator.update');
-    Route::patch('/administrator/{user}/status', [AdministratorController::class, 'ubahStatus'])->name('administrator.status');
-    Route::delete('/administrator/{user}', [AdministratorController::class, 'destroy'])->name('administrator.destroy');
 });

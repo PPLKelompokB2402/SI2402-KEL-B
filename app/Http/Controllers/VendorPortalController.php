@@ -3,10 +3,13 @@
 namespace App\Http\Controllers;
 
 use App\Models\DokumenLegalitas;
+use App\Models\KalenderKetersediaan;
 use App\Models\KategoriLayanan;
 use App\Models\Portofolio;
 use App\Models\Vendor;
 use App\Services\WatermarkService;
+use App\Support\KalenderBulan;
+use Illuminate\Support\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,7 +20,7 @@ use Illuminate\View\View;
 /**
  * Portal vendor (satu akun dapat mengelola beberapa profil usaha):
  * PBI-01 profil usaha, PBI-02 unggah legalitas, PBI-03 portofolio + watermark,
- * PBI-13 ketersediaan.
+ * US-12 kalender ketersediaan.
  */
 class VendorPortalController extends Controller
 {
@@ -187,6 +190,59 @@ class VendorPortalController extends Controller
         $portofolio->delete();
 
         return back()->with('status', 'Portofolio dihapus.');
+    }
+
+    /** US-12 — halaman kalender ketersediaan untuk satu usaha (dipilih lewat ?vendor=). */
+    public function kalender(Request $request): View
+    {
+        $vendors = $request->user()->vendors()->orderBy('id_vendor')->get();
+        $vendor = $request->filled('vendor')
+            ? $vendors->firstWhere('id_vendor', $request->integer('vendor'))
+            : $vendors->first();
+
+        return view('vendor.kalender', [
+            'vendors' => $vendors,
+            'vendor' => $vendor,
+            'kalender' => $vendor ? KalenderBulan::untuk($vendor, $request->query('bulan')) : null,
+        ]);
+    }
+
+    /** US-12 — menandai satu tanggal atau rentang tanggal sebagai tersedia / penuh, atau menghapus tandanya. */
+    public function simpanKalender(Request $request, Vendor $vendor): RedirectResponse
+    {
+        $this->authorizeOwner($request, $vendor);
+        $data = $request->validate([
+            'tanggal_mulai' => ['required', 'date', 'after_or_equal:today'],
+            'tanggal_selesai' => ['nullable', 'date', 'after_or_equal:tanggal_mulai', 'before_or_equal:'.Carbon::parse($request->input('tanggal_mulai', 'today'))->addDays(61)->toDateString()],
+            'status' => ['required', Rule::in([KalenderKetersediaan::TERSEDIA, KalenderKetersediaan::PENUH, 'hapus'])],
+        ], [
+            'tanggal_selesai.before_or_equal' => 'Rentang tanggal paling lama 62 hari.',
+        ], [
+            'tanggal_mulai' => 'tanggal mulai',
+            'tanggal_selesai' => 'tanggal akhir',
+        ]);
+
+        $mulai = Carbon::parse($data['tanggal_mulai']);
+        $selesai = Carbon::parse($data['tanggal_selesai'] ?? $data['tanggal_mulai']);
+        $jumlah = 0;
+
+        DB::transaction(function () use ($vendor, $data, $mulai, $selesai, &$jumlah): void {
+            for ($tanggal = $mulai->copy(); $tanggal->lte($selesai); $tanggal->addDay(), $jumlah++) {
+                $ada = $vendor->kalender()->whereDate('tanggal', $tanggal)->first();
+                if ($data['status'] === 'hapus') {
+                    $ada?->delete();
+                } elseif ($ada) {
+                    $ada->update(['status' => $data['status']]);
+                } else {
+                    $vendor->kalender()->create(['tanggal' => $tanggal->toDateString(), 'status' => $data['status']]);
+                }
+            }
+        });
+
+        $keterangan = $data['status'] === 'hapus' ? 'dihapus tandanya' : 'ditandai '.KalenderKetersediaan::STATUS_LABEL[$data['status']];
+
+        return redirect()->route('vendor.kalender', ['vendor' => $vendor->id_vendor, 'bulan' => $mulai->format('Y-m')])
+            ->with('status', $jumlah.' tanggal '.$keterangan.'.');
     }
 
     private function validatedProfil(Request $request): array
