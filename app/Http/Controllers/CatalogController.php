@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\KategoriLayanan;
 use App\Models\Vendor;
+use App\Support\KalenderBulan;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -76,6 +77,7 @@ class CatalogController extends Controller
         return view('customer.'.$tab, [
             'vendor' => $vendor,
             'activeTab' => $tab,
+            'kalender' => $tab === 'show' ? KalenderBulan::untuk($vendor, $request->query('bulan')) : null,
         ]);
     }
 

@@ -21,6 +21,7 @@
             ['name' => 'vendor.usaha', 'label' => 'Usaha saya', 'icon' => 'store'],
             ['name' => 'vendor.profil', 'label' => 'Profil & legalitas', 'icon' => 'briefcase'],
             ['name' => 'vendor.portofolio', 'label' => 'Portofolio', 'icon' => 'image'],
+            ['name' => 'vendor.kalender', 'label' => 'Kalender', 'icon' => 'calendar'],
         ],
     ])
 </body>

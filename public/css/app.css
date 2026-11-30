@@ -913,9 +913,38 @@ button { cursor: pointer; }
 /* US-11 — kelola administrator */
 .admin-form-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
 .admin-form-actions .category-add-details[open] { flex-basis: 100%; }
-.admin-account-row form { margin: 0; }
-.button-danger-solid { border: 1px solid #a14c47; color: #fff; background: #a14c47; }
-.button-danger-solid:hover { border-color: #873c38; background: #873c38; }
-@media (max-width: 640px) { .admin-account-row { flex-wrap: wrap; } .admin-account-name { flex-basis: calc(100% - 60px); } }
-.admin-edit-panel { max-width: 560px; }
-.admin-edit-panel .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.you-tag { color: #8a9db4; font-size: 11px; font-style: normal; font-weight: 600; }
+
+/* US-12 — kalender ketersediaan */
+.business-switcher { margin-bottom: 16px; }
+.business-switcher label { display: inline-grid; gap: 6px; color: #51656b; font-size: 12px; font-weight: 700; }
+.business-switcher select { min-width: 240px; height: 42px; padding: 0 12px; border: 1px solid #e1e9f0; border-radius: 9px; background: #fff; }
+.calendar-manage-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+.availability-calendar { display: grid; gap: 12px; }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.calendar-head strong { color: var(--navy); font-size: 15px; }
+.calendar-nav { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid #e1e9f0; border-radius: 8px; color: var(--navy); font-size: 18px; background: #fff; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.calendar-dow { padding: 4px 0; color: #899698; font-size: 10px; font-weight: 800; text-align: center; text-transform: uppercase; }
+.calendar-day { min-height: 52px; display: grid; align-content: start; gap: 2px; padding: 6px; border: 1px solid #edf0ec; border-radius: 8px; color: var(--navy); font-size: 12px; font-weight: 700; background: #fff; }
+.calendar-day small { font-size: 9px; font-weight: 800; }
+.calendar-day.kosong { border: 0; background: transparent; }
+.calendar-day.tersedia { border-color: #cfe7da; color: #2f6c5d; background: #edf7f1; }
+.calendar-day.penuh { border-color: #f1d4d2; color: #a14c47; background: #faeded; }
+.calendar-day.lewat { opacity: .45; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; color: #5e7075; font-size: 11px; }
+.calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.calendar-legend i { width: 12px; height: 12px; border: 1px solid #dfe5e8; border-radius: 3px; background: #fff; }
+.calendar-legend i.tersedia { border-color: #cfe7da; background: #edf7f1; }
+.calendar-legend i.penuh { border-color: #f1d4d2; background: #faeded; }
+.calendar-disclaimer { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid #e3b866; border-radius: 6px; color: #7a6135; font-size: 12px; background: #fdf8ec; }
+.status-choice { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.status-choice legend { margin-bottom: 6px; color: #51656b; font-size: 12px; font-weight: 700; }
+.status-choice .checkbox-line { display: flex; }
+.status-choice input { width: auto; min-height: 0; }
+.detail-content > .detail-section + .detail-section { margin-top: 14px; }
+@media (max-width: 760px) {
+    .calendar-manage-layout { grid-template-columns: 1fr; }
+    .calendar-day { min-height: 40px; padding: 4px; font-size: 11px; }
+    .calendar-day small { display: none; }
+}

@@ -61,6 +61,12 @@ class Vendor extends Model
         return $this->hasMany(Portofolio::class, 'id_vendor', 'id_vendor')->latest('tanggal_unggah')->latest('id_portofolio');
     }
 
+    /** US-12 — kalender ketersediaan milik usaha ini. */
+    public function kalender(): HasMany
+    {
+        return $this->hasMany(KalenderKetersediaan::class, 'id_vendor', 'id_vendor')->orderBy('tanggal');
+    }
+
     public function scopeTerverifikasi(Builder $query): Builder
     {
         return $query->where('status_verifikasi', self::TERVERIFIKASI);
