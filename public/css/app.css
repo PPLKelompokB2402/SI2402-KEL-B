@@ -913,7 +913,12 @@ button { cursor: pointer; }
 /* US-11 — kelola administrator */
 .admin-form-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
 .admin-form-actions .category-add-details[open] { flex-basis: 100%; }
-.you-tag { color: #8a9db4; font-size: 11px; font-style: normal; font-weight: 600; }
+.admin-account-row form { margin: 0; }
+.button-danger-solid { border: 1px solid #a14c47; color: #fff; background: #a14c47; }
+.button-danger-solid:hover { border-color: #873c38; background: #873c38; }
+@media (max-width: 640px) { .admin-account-row { flex-wrap: wrap; } .admin-account-name { flex-basis: calc(100% - 60px); } }
+.admin-edit-panel { max-width: 560px; }
+.admin-edit-panel .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* US-12 — kalender ketersediaan */
 .business-switcher { margin-bottom: 16px; }
@@ -948,3 +953,13 @@ button { cursor: pointer; }
     .calendar-day { min-height: 40px; padding: 4px; font-size: 11px; }
     .calendar-day small { display: none; }
 }
+
+/* US-13 — perbandingan vendor */
+.compare-notice { margin: 14px 0; padding: 12px 14px; border: 1px solid #f0dfb8; border-radius: 10px; color: #7a6135; font-size: 13px; font-weight: 700; background: #fdf8ec; }
+.comparison-table thead th { position: relative; vertical-align: top; }
+.comparison-table .wrap-cell { white-space: normal; line-height: 1.55; }
+.compare-selected { display: flex; flex-wrap: wrap; gap: 10px; }
+.compare-chip { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.compare-chip strong { color: var(--navy); font-size: 13px; }
+.compare-chip small { color: var(--muted); font-size: 11px; }
+.compare-chip form { margin: 0; }

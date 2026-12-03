@@ -1,30 +1,29 @@
-# KolaboraEO — Tahap 12: US-12 Kalender ketersediaan
+# KolaboraEO — Tahap 13: US-13 Perbandingan vendor
 
-Vendor menandai tanggal Tersedia atau Penuh sebagai gambaran awal bagi pelanggan.
+Pelanggan membandingkan 2–3 vendor berdampingan.
 
 ## Yang ditambahkan pada tahap ini
 
-- Menu **Kalender** di portal vendor (`/vendor/kalender`): tandai satu tanggal atau rentang (maks. 62 hari) sebagai Tersedia/Penuh, atau hapus tandanya.
-- Kalender bulanan tampil di tab Ringkasan halaman detail vendor, dengan navigasi bulan.
-- Hanya pemilik usaha yang dapat mengubah kalendernya (403 untuk vendor lain).
-- Keterangan "bukan konfirmasi pemesanan" tampil di halaman detail dan portal vendor.
-- Tabel baru: `kalender_ketersediaan`.
+- Tombol **Bandingkan** di kartu katalog dan halaman detail vendor; halaman `/bandingkan`.
+- Tabel harga, spesifikasi layanan, garansi, dan lokasi; tambah vendor dari dropdown atau hapus dengan tombol ×.
+- Maksimal 3 vendor; pesan "Pilih minimal 2 vendor untuk dibandingkan" bila kurang dari dua.
+- Field baru **Spesifikasi layanan** dan **Garansi** pada form profil usaha vendor.
+- Kolom baru di tabel `vendor`: `spesifikasi_layanan`, `garansi`.
 
-## File yang berubah dari tahap 11
+## File yang berubah dari tahap 12
 
-- **baru** `app/Models/KalenderKetersediaan.php`
-- **baru** `app/Support/KalenderBulan.php`
-- **baru** `database/migrations/2026_11_01_000012_create_kalender_ketersediaan_table.php`
-- **baru** `resources/views/partials/kalender-bulan.blade.php`
-- **baru** `resources/views/vendor/kalender.blade.php`
-- **baru** `tests/Feature/Us12KalenderKetersediaanTest.php`
+- **baru** `database/migrations/2026_11_01_000013_add_spesifikasi_garansi_to_vendor_table.php`
+- **baru** `resources/views/customer/bandingkan.blade.php`
+- **baru** `tests/Feature/Us13BandingkanVendorTest.php`
 - diubah `app/Http/Controllers/CatalogController.php`
 - diubah `app/Http/Controllers/VendorPortalController.php`
 - diubah `app/Models/Vendor.php`
 - diubah `public/css/app.css`
-- diubah `resources/views/customer/show.blade.php`
-- diubah `resources/views/layouts/portal.blade.php`
+- diubah `resources/views/customer/index.blade.php`
+- diubah `resources/views/customer/partials/detail-header.blade.php`
+- diubah `resources/views/vendor/partials/form-profil.blade.php`
 - diubah `routes/web.php`
+- diubah `tests/Feature/Us01ProfilUsahaTest.php`
 
 ## Menjalankan
 
@@ -38,4 +37,4 @@ php artisan serve
 php artisan test           # pengujian otomatis
 ```
 
-Database baru dari nol: `php artisan migrate:fresh --seed`. Akun bawaan: `admin@kolabora.test` / `12345678` (login di `/admin/login`).
+Database baru dari nol: `php artisan migrate:fresh --seed`. Akun bawaan (kata sandi `12345678`): super admin `superadmin@kolabora.test` (login di `/super-admin/login`) dan admin `admin@kolabora.test` (login di `/admin/login`).

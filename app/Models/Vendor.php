@@ -33,6 +33,8 @@ class Vendor extends Model
         'deskripsi_usaha',
         'lokasi_layanan',
         'kisaran_harga',
+        'spesifikasi_layanan',
+        'garansi',
         'status_verifikasi',
     ];
 

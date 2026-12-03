@@ -68,7 +68,7 @@ class Us12KalenderKetersediaanTest extends KolaboraTestCase
         $vendor = $this->buatVendor();
 
         $this->get("/vendors/{$vendor->id_vendor}")->assertOk()->assertSee('Kalender ketersediaan')
-            ->assertDontSee('data-tanggal="2026-11-25" title="25 November 2026 — Penuh"', false);
+            ->assertDontSee('title="25 November 2026 — Penuh"', false);
 
         $this->actingAs($vendor->user)->put("/vendor/usaha/{$vendor->id_vendor}/kalender", ['tanggal_mulai' => '2026-11-25', 'status' => 'penuh']);
         $this->put("/vendor/usaha/{$vendor->id_vendor}/kalender", ['tanggal_mulai' => '2026-12-31', 'status' => 'tersedia']);
@@ -91,7 +91,7 @@ class Us12KalenderKetersediaanTest extends KolaboraTestCase
         ])->assertForbidden();
         $this->assertSame(0, $milikOrang->kalender()->count());
 
-        // Pelanggan dan tamu juga tidak bisa.
+        // Pelanggan juga tidak bisa.
         $this->actingAs($this->buatPelanggan())->put("/vendor/usaha/{$milikOrang->id_vendor}/kalender", ['tanggal_mulai' => '2026-11-20', 'status' => 'penuh'])->assertForbidden();
         // ?vendor= milik orang lain tidak membuka kalender orang lain di portal.
         $this->actingAs($milikSaya->user)->get("/vendor/kalender?vendor={$milikOrang->id_vendor}")->assertDontSee($milikOrang->nama_usaha);
