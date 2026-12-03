@@ -10,7 +10,6 @@
         <div class="admin-shortcuts">
             <a href="{{ route('admin.verifikasi') }}"><span><x-icon name="shield" /></span><strong>Verifikasi vendor</strong><small>Tinjau dokumen legalitas</small></a>
             <a href="{{ route('admin.kategori') }}"><span><x-icon name="briefcase" /></span><strong>Kategori layanan</strong><small>Kelola kategori katalog</small></a>
-            <a href="{{ route('admin.administrator') }}"><span><x-icon name="users" /></span><strong>Administrator</strong><small>Buat dan nonaktifkan admin</small></a>
         </div>
     </section>
 @endsection

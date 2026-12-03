@@ -16,7 +16,8 @@ class Us01ProfilUsahaTest extends KolaboraTestCase
     {
         $this->assertSame(['id_kategori', 'nama_kategori', 'deskripsi'], Schema::getColumnListing('kategori_layanan'));
         $this->assertEqualsCanonicalizing(
-            ['id_vendor', 'id_user', 'id_kategori', 'nama_usaha', 'deskripsi_usaha', 'lokasi_layanan', 'kisaran_harga', 'status_verifikasi'],
+            // spesifikasi_layanan & garansi ditambahkan oleh US-13 (perbandingan vendor).
+            ['id_vendor', 'id_user', 'id_kategori', 'nama_usaha', 'deskripsi_usaha', 'lokasi_layanan', 'kisaran_harga', 'spesifikasi_layanan', 'garansi', 'status_verifikasi'],
             Schema::getColumnListing('vendor'),
         );
         $this->assertFalse(Schema::hasColumn('vendor', 'saldo_escrow'));

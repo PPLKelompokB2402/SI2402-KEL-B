@@ -11,10 +11,13 @@ use App\Http\Controllers\VendorPortalController;
 use Illuminate\Support\Facades\Route;
 
 /*
-| Pelanggan (publik) — PBI-04, 05, 06, 14
+| Pelanggan (publik) — PBI-04, 05, 06, US-13
 */
 Route::get('/', [CatalogController::class, 'index'])->name('vendors.index');
 Route::get('/vendors/{vendor}', [CatalogController::class, 'show'])->name('vendors.show');
+Route::get('/bandingkan', [CatalogController::class, 'bandingkan'])->name('vendors.bandingkan');
+Route::post('/bandingkan', [CatalogController::class, 'tambahBanding'])->name('vendors.bandingkan.tambah');
+Route::post('/vendors/{vendor}/bandingkan', [CatalogController::class, 'toggleBanding'])->name('vendors.bandingkan.toggle');
 Route::get('/vendors/{vendor}/portofolio', [CatalogController::class, 'portofolio'])->name('vendors.portofolio');
 Route::get('/vendors/{vendor}/harga', [CatalogController::class, 'harga'])->name('vendors.harga');
 
@@ -69,17 +72,21 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin'])
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
-    Route::get('/administrator', [AdministratorController::class, 'index'])->name('administrator');
-    Route::post('/administrator', [AdministratorController::class, 'store'])->name('administrator.store');
-    Route::patch('/administrator/{user}/status', [AdministratorController::class, 'ubahStatus'])->name('administrator.status');
 });
 
 /*
-| Portal super admin — PBI-11, 12 (+ kategori & audit log)
+| Portal super admin — US-11 kelola akun administrator (+ kategori)
 */
 Route::prefix('super-admin')->name('super-admin.')->middleware(['auth:super_admin', 'role:super_admin'])->group(function () {
     Route::get('/dashboard', [SuperAdminController::class, 'dashboard'])->name('dashboard');
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
+    // US-11 — kelola akun administrator
+    Route::get('/administrator', [AdministratorController::class, 'index'])->name('administrator');
+    Route::post('/administrator', [AdministratorController::class, 'store'])->name('administrator.store');
+    Route::get('/administrator/{user}/edit', [AdministratorController::class, 'edit'])->name('administrator.edit');
+    Route::put('/administrator/{user}', [AdministratorController::class, 'update'])->name('administrator.update');
+    Route::patch('/administrator/{user}/status', [AdministratorController::class, 'ubahStatus'])->name('administrator.status');
+    Route::delete('/administrator/{user}', [AdministratorController::class, 'destroy'])->name('administrator.destroy');
 });

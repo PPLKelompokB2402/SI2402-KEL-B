@@ -14,6 +14,10 @@
                 <p>⌖ {{ $vendor->lokasi_layanan }}</p>
             </div>
             <div class="detail-quick-actions">
+                <form method="POST" action="{{ route('vendors.bandingkan.toggle', $vendor) }}">@csrf
+                    <button class="button button-outline" type="submit">{{ $dibandingkan ? '✓ Dibandingkan' : '⇄ Bandingkan' }}</button>
+                </form>
+                <a class="button button-outline" href="{{ route('vendors.bandingkan') }}">Lihat perbandingan</a>
             </div>
         </div>
         <nav class="detail-tabs" aria-label="Detail vendor">
