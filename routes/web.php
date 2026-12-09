@@ -7,6 +7,8 @@ use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\KategoriController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\UlasanController;
+use App\Http\Controllers\VerifikasiEmailController;
 use App\Http\Controllers\VendorPortalController;
 use Illuminate\Support\Facades\Route;
 
@@ -20,6 +22,14 @@ Route::post('/bandingkan', [CatalogController::class, 'tambahBanding'])->name('v
 Route::post('/vendors/{vendor}/bandingkan', [CatalogController::class, 'toggleBanding'])->name('vendors.bandingkan.toggle');
 Route::get('/vendors/{vendor}/portofolio', [CatalogController::class, 'portofolio'])->name('vendors.portofolio');
 Route::get('/vendors/{vendor}/harga', [CatalogController::class, 'harga'])->name('vendors.harga');
+Route::get('/vendors/{vendor}/ulasan', [CatalogController::class, 'ulasan'])->name('vendors.ulasan');
+Route::post('/vendors/{vendor}/ulasan', [UlasanController::class, 'store'])->middleware(['auth:web', 'role:pelanggan'])->name('ulasan.store');
+
+/*
+| Verifikasi email pelanggan — US-14
+*/
+Route::get('/email/verifikasi/{user}/{hash}', [VerifikasiEmailController::class, 'verifikasi'])->middleware(['signed', 'throttle:6,1'])->name('verifikasi.email');
+Route::post('/email/verifikasi/kirim-ulang', [VerifikasiEmailController::class, 'kirimUlang'])->middleware(['auth:web', 'throttle:6,1'])->name('verifikasi.kirim');
 
 Route::get('/media/portofolio/{portofolio}', [MediaController::class, 'portofolio'])->name('media.portofolio');
 Route::get('/media/dokumen/{dokumen}', [MediaController::class, 'dokumen'])->name('media.dokumen');

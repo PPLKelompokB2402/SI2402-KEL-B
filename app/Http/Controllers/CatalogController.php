@@ -70,6 +70,11 @@ class CatalogController extends Controller
         return $this->detail($request, $vendor, 'harga');
     }
 
+    public function ulasan(Request $request, Vendor $vendor): View
+    {
+        return $this->detail($request, $vendor, 'ulasan');
+    }
+
     private function detail(Request $request, Vendor $vendor, string $tab): View
     {
         abort_unless($vendor->status_verifikasi === Vendor::TERVERIFIKASI, 404);
@@ -78,13 +83,18 @@ class CatalogController extends Controller
             'kategori',
             'user',
             'portofolio',
-        ]);
+        ])->loadAvg('ulasan', 'rating')->loadCount('ulasan');
+
+        if ($tab === 'ulasan') {
+            $vendor->load('ulasan.pelanggan.user');
+        }
 
         return view('customer.'.$tab, [
             'vendor' => $vendor,
             'activeTab' => $tab,
             'dibandingkan' => in_array($vendor->id_vendor, $this->daftarBanding($request), true),
             'kalender' => $tab === 'show' ? KalenderBulan::untuk($vendor, $request->query('bulan')) : null,
+            'statusUlasan' => $tab === 'ulasan' ? $this->statusUlasan($request, $vendor) : null,
         ]);
     }
 
@@ -144,6 +154,20 @@ class CatalogController extends Controller
         $request->session()->put('bandingkan', $daftar);
 
         return back()->with('status', $pesan);
+    }
+
+    /** US-14 — siapa yang sedang membuka halaman ulasan: tamu, bukan pelanggan, belum verifikasi, sudah mengulas, atau boleh mengulas. */
+    private function statusUlasan(Request $request, Vendor $vendor): string
+    {
+        $user = $request->user('web');
+
+        return match (true) {
+            ! $user => 'tamu',
+            $user->role !== \App\Models\User::ROLE_PELANGGAN => 'bukan-pelanggan',
+            ! $user->emailTerverifikasi() => 'belum-verifikasi',
+            $vendor->ulasan->contains('id_pelanggan', $user->id_user) => 'sudah-mengulas',
+            default => 'boleh',
+        };
     }
 
     private function daftarBanding(Request $request): array
