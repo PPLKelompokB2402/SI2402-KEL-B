@@ -963,3 +963,14 @@ button { cursor: pointer; }
 .compare-chip strong { color: var(--navy); font-size: 13px; }
 .compare-chip small { color: var(--muted); font-size: 11px; }
 .compare-chip form { margin: 0; }
+
+/* US-14 — rating & ulasan */
+.review-form-area { margin: 14px 0 6px; }
+.review-form { padding: 14px; border: 1px solid #e6ebef; border-radius: 10px; }
+.review-form > strong { color: var(--navy); font-size: 14px; }
+.review-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 12px 14px; border-radius: 9px; color: #51656b; font-size: 12px; background: #f5f8f9; }
+.review-note a, .review-note .text-button { color: #176b64; text-decoration: underline; cursor: pointer; }
+.review-note form { margin: 0; }
+.star-input { position: relative; }
+.star-input input { width: 1px; height: 1px; min-height: 0; padding: 0; }
+.detail-header .rating small { color: #8b9bb0; font-weight: 500; }

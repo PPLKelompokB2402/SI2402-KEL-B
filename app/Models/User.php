@@ -42,6 +42,7 @@ class User extends Authenticatable
         return [
             'password_hash' => 'hashed',
             'status_aktif' => 'boolean',
+            'email_verified_at' => 'datetime',
             'created_at' => 'datetime',
         ];
     }
@@ -65,6 +66,12 @@ class User extends Authenticatable
     public function superAdmin(): HasOne
     {
         return $this->hasOne(SuperAdmin::class, 'id_super_admin', 'id_user');
+    }
+
+    /** US-14 — akun pelanggan dianggap terverifikasi setelah email dikonfirmasi. */
+    public function emailTerverifikasi(): bool
+    {
+        return $this->email_verified_at !== null;
     }
 
     public function getInisialAttribute(): string
