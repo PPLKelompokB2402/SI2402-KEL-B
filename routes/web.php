@@ -5,6 +5,7 @@ use App\Http\Controllers\AdministratorController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SuperAdminController;
 use App\Http\Controllers\UlasanController;
@@ -24,6 +25,9 @@ Route::get('/vendors/{vendor}/portofolio', [CatalogController::class, 'portofoli
 Route::get('/vendors/{vendor}/harga', [CatalogController::class, 'harga'])->name('vendors.harga');
 Route::get('/vendors/{vendor}/ulasan', [CatalogController::class, 'ulasan'])->name('vendors.ulasan');
 Route::post('/vendors/{vendor}/ulasan', [UlasanController::class, 'store'])->middleware(['auth:web', 'role:pelanggan'])->name('ulasan.store');
+
+// US-15 — laporan konten mencurigakan (pengguna yang sudah login).
+Route::post('/laporan', [LaporanController::class, 'store'])->middleware(['auth:web', 'throttle:10,1'])->name('laporan.store');
 
 /*
 | Verifikasi email pelanggan — US-14
@@ -82,6 +86,9 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin'])
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
+    // US-15 — laporan pengguna
+    Route::patch('/laporan/{laporan}', [LaporanController::class, 'update'])->name('laporan.update');
+    Route::get('/laporan/{laporan}/bukti', [LaporanController::class, 'bukti'])->name('laporan.bukti');
 });
 
 /*

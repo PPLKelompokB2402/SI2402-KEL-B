@@ -75,6 +75,12 @@ class Vendor extends Model
         return $this->hasMany(Ulasan::class, 'id_vendor', 'id_vendor')->latest('created_at')->latest('id_ulasan');
     }
 
+    /** US-15 — laporan pengguna terkait usaha ini (profil, portofolio, ulasan). */
+    public function laporan(): HasMany
+    {
+        return $this->hasMany(Laporan::class, 'id_vendor', 'id_vendor');
+    }
+
     public function scopeTerverifikasi(Builder $query): Builder
     {
         return $query->where('status_verifikasi', self::TERVERIFIKASI);
