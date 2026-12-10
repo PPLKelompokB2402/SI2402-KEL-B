@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Validation\Rule;
+use Illuminate\View\View;
 use Symfony\Component\HttpFoundation\StreamedResponse;
 
 /**
@@ -66,6 +67,23 @@ class LaporanController extends Controller
         ]));
 
         return back()->with('status', 'Laporan berhasil terkirim dan akan ditinjau administrator. Terima kasih telah membantu menjaga KolaboraEO.');
+    }
+
+    public function index(Request $request): View
+    {
+        $status = $request->query('status');
+        $status = array_key_exists((string) $status, Laporan::STATUS_LABEL) ? $status : null;
+
+        return view('admin.laporan', [
+            'laporan' => Laporan::with(['pelapor', 'vendor', 'admin'])
+                ->when($status, fn ($query) => $query->where('status', $status))
+                ->orderByRaw("case status when 'baru' then 0 when 'diproses' then 1 else 2 end")
+                ->latest()
+                ->latest('id_laporan')
+                ->get(),
+            'jumlah' => Laporan::selectRaw('status, count(*) as total')->groupBy('status')->pluck('total', 'status'),
+            'statusAktif' => $status,
+        ]);
     }
 
     public function update(Request $request, Laporan $laporan): RedirectResponse

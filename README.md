@@ -1,19 +1,25 @@
-# KolaboraEO — Tahap 15b: US-15 bagian 2: Backend laporan
+# KolaboraEO — Tahap 15c: US-15 bagian 3: Frontend laporan
 
-Logika server untuk mengirim laporan dan menindaklanjutinya. Belum ada tampilan; diuji lewat tes otomatis.
+Tampilan tombol Laporkan dan halaman daftar laporan admin.
 
 ## Yang ditambahkan pada tahap ini
 
-- `LaporanController` + route:
-  - `POST /laporan` (pengguna login: pelanggan/vendor) — simpan laporan dengan alasan dari daftar, deskripsi atau bukti JPG/PNG/PDF maks. 4 MB (AC-02); status awal **Baru** (AC-03); pesan konfirmasi terkirim (AC-05).
-  - `PATCH /admin/laporan/{laporan}` (admin) — ubah status Baru/Diproses/Selesai + catatan tindak lanjut (AC-04).
-  - `GET /admin/laporan/{laporan}/bukti` (admin) — membuka berkas bukti (disimpan privat).
-- Laporan ganda yang masih ditinjau dan laporan atas usaha sendiri ditolak dengan pesan yang jelas.
+- AC-01: tombol **Laporkan** pada profil vendor (header detail), setiap portofolio, dan setiap ulasan; form berisi pilihan alasan, deskripsi, dan unggah bukti. Tamu diminta masuk dulu.
+- AC-05: konfirmasi "Laporan berhasil terkirim…" tampil kepada pelapor setelah mengirim.
+- AC-03/AC-04: menu **Laporan pengguna** di portal admin (`/admin/laporan`) dengan filter Semua/Baru/Diproses/Selesai, detail konten yang dilaporkan, tautan bukti, serta form ubah status + catatan.
 
-## File yang berubah dari tahap 15a
+## File yang berubah dari tahap 15b
 
-- **baru** `app/Http/Controllers/LaporanController.php`
-- **baru** `tests/Feature/Us15bLaporanBackendTest.php`
+- **baru** `resources/views/admin/laporan.blade.php`
+- **baru** `resources/views/customer/partials/lapor.blade.php`
+- **baru** `tests/Feature/Us15cLaporanFrontendTest.php`
+- diubah `app/Http/Controllers/LaporanController.php`
+- diubah `public/css/app.css`
+- diubah `resources/views/admin/dashboard.blade.php`
+- diubah `resources/views/customer/partials/detail-header.blade.php`
+- diubah `resources/views/customer/portofolio.blade.php`
+- diubah `resources/views/customer/ulasan.blade.php`
+- diubah `resources/views/layouts/admin.blade.php`
 - diubah `routes/web.php`
 
 ## Menjalankan

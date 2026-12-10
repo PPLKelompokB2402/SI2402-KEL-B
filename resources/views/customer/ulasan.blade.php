@@ -46,6 +46,7 @@
                     <article class="review-item" id="ulasan-{{ $ulasan->id_ulasan }}">
                         <div><strong>{{ $ulasan->pelanggan->user->nama }}</strong><span class="review-rating" aria-label="Rating {{ $ulasan->rating }} dari 5">{{ str_repeat('★', $ulasan->rating) }}{{ str_repeat('☆', 5 - $ulasan->rating) }} <small>· {{ $ulasan->created_at->copy()->locale('id')->translatedFormat('j M Y') }}</small></span></div>
                         <p>{!! nl2br(e($ulasan->komentar)) !!}</p>
+                        @include('customer.partials.lapor', ['jenis' => 'ulasan', 'id' => $ulasan->id_ulasan, 'label' => 'Laporkan ulasan', 'summaryClass' => 'report-link'])
                     </article>
                 @empty
                     <p class="muted">Belum ada ulasan untuk vendor ini.</p>
