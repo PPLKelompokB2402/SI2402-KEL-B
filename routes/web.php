@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\AdministratorController;
+use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\KategoriController;
@@ -93,7 +94,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin'])
 });
 
 /*
-| Portal super admin — US-11 kelola akun administrator (+ kategori)
+| Portal super admin — US-11 kelola akun administrator, US-16 audit log (+ kategori)
 */
 Route::prefix('super-admin')->name('super-admin.')->middleware(['auth:super_admin', 'role:super_admin'])->group(function () {
     Route::get('/dashboard', [SuperAdminController::class, 'dashboard'])->name('dashboard');
@@ -107,4 +108,6 @@ Route::prefix('super-admin')->name('super-admin.')->middleware(['auth:super_admi
     Route::put('/administrator/{user}', [AdministratorController::class, 'update'])->name('administrator.update');
     Route::patch('/administrator/{user}/status', [AdministratorController::class, 'ubahStatus'])->name('administrator.status');
     Route::delete('/administrator/{user}', [AdministratorController::class, 'destroy'])->name('administrator.destroy');
+    // US-16 — audit log (hanya baca)
+    Route::get('/audit-log', [AuditLogController::class, 'index'])->name('audit-log');
 });

@@ -1001,3 +1001,8 @@ button { cursor: pointer; }
 .report-action-form input { flex: 1; min-width: 180px; }
 .report-action-form .button { min-height: 40px; padding: 0 14px; font-size: 12px; }
 @media (max-width: 640px) { .report-detail { grid-template-columns: 1fr; } }
+
+/* US-16 — audit log */
+.audit-filter { margin-bottom: 14px; padding-top: 0; border-top: 0; }
+.audit-table td.wrap { max-width: 380px; white-space: normal; }
+.table-scroll { overflow-x: auto; }

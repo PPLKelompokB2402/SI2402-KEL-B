@@ -1,23 +1,23 @@
-# KolaboraEO — Tahap 16a: US-16 bagian 1: Backend audit log
+# KolaboraEO — Tahap 16b: US-16 bagian 2: Halaman audit log (super admin)
 
-Pencatatan otomatis perubahan data sensitif. Belum ada halaman; diuji lewat tes otomatis.
+Tampilan daftar audit log untuk super admin.
 
 ## Yang ditambahkan pada tahap ini
 
-- **Tidak ada migration baru**: memakai tabel `audit_logs` yang sudah ada di kode kelompok (`2026_10_23_000008_create_audit_logs_table`) — `id_admin` (pelaku), `aksi`, `entitas` + `id_entitas` (objek), `keterangan`, `created_at` (waktu).
-- Model `AuditLog`: label aksi, relasi pelaku; menolak `update`/`delete` sehingga catatan permanen (AC-03).
-- Service `AuditLogger::catat()` dipanggil otomatis (AC-01, AC-02) saat:
-  - admin mengubah status verifikasi vendor (`AdminController::ubahStatusVendor`);
-  - super admin membuat, mengedit, menonaktifkan/mengaktifkan, dan menghapus akun admin (`AdministratorController`).
-- Aksi yang ditolak (mis. status tidak berubah, admin aktif terakhir) tidak dicatat. Penghapusan vendor ditambahkan pada tahap 18.
+- AC-05: menu **Audit log** di portal **super admin** (`/super-admin/audit-log`) dan pintasan di Ringkasan super admin. Admin biasa tidak punya menu maupun akses ke halaman ini.
+- Tabel waktu, pelaku, aksi, objek, keterangan; filter per aksi, pencarian pelaku/keterangan, dan paginasi 25 baris.
+- Menampilkan catatan dari semua pelaku: admin (status verifikasi vendor, penghapusan vendor) dan super admin (pengelolaan akun admin).
+- AC-03: halaman hanya baca — tidak ada tombol maupun rute untuk mengubah/menghapus catatan.
 
-## File yang berubah dari tahap 15c
+## File yang berubah dari tahap 16a
 
-- **baru** `app/Models/AuditLog.php`
-- **baru** `app/Services/AuditLogger.php`
-- **baru** `tests/Feature/Us16aAuditLogBackendTest.php`
-- diubah `app/Http/Controllers/AdminController.php`
-- diubah `app/Http/Controllers/AdministratorController.php`
+- **baru** `app/Http/Controllers/AuditLogController.php`
+- **baru** `resources/views/super-admin/audit-log.blade.php`
+- **baru** `tests/Feature/Us16bAuditLogFrontendTest.php`
+- diubah `public/css/app.css`
+- diubah `resources/views/layouts/super-admin.blade.php`
+- diubah `resources/views/super-admin/dashboard.blade.php`
+- diubah `routes/web.php`
 
 ## Menjalankan
 
