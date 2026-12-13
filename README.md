@@ -1,20 +1,23 @@
-# KolaboraEO — Tahap 15b: US-15 bagian 2: Backend laporan
+# KolaboraEO — Tahap 16a: US-16 bagian 1: Backend audit log
 
-Logika server untuk mengirim laporan dan menindaklanjutinya. Belum ada tampilan; diuji lewat tes otomatis.
+Pencatatan otomatis perubahan data sensitif. Belum ada halaman; diuji lewat tes otomatis.
 
 ## Yang ditambahkan pada tahap ini
 
-- `LaporanController` + route:
-  - `POST /laporan` (pengguna login: pelanggan/vendor) — simpan laporan dengan alasan dari daftar, deskripsi atau bukti JPG/PNG/PDF maks. 4 MB (AC-02); status awal **Baru** (AC-03); pesan konfirmasi terkirim (AC-05).
-  - `PATCH /admin/laporan/{laporan}` (admin) — ubah status Baru/Diproses/Selesai + catatan tindak lanjut (AC-04).
-  - `GET /admin/laporan/{laporan}/bukti` (admin) — membuka berkas bukti (disimpan privat).
-- Laporan ganda yang masih ditinjau dan laporan atas usaha sendiri ditolak dengan pesan yang jelas.
+- **Tidak ada migration baru**: memakai tabel `audit_logs` yang sudah ada di kode kelompok (`2026_10_23_000008_create_audit_logs_table`) — `id_admin` (pelaku), `aksi`, `entitas` + `id_entitas` (objek), `keterangan`, `created_at` (waktu).
+- Model `AuditLog`: label aksi, relasi pelaku; menolak `update`/`delete` sehingga catatan permanen (AC-03).
+- Service `AuditLogger::catat()` dipanggil otomatis (AC-01, AC-02) saat:
+  - admin mengubah status verifikasi vendor (`AdminController::ubahStatusVendor`);
+  - super admin membuat, mengedit, menonaktifkan/mengaktifkan, dan menghapus akun admin (`AdministratorController`).
+- Aksi yang ditolak (mis. status tidak berubah, admin aktif terakhir) tidak dicatat. Penghapusan vendor ditambahkan pada tahap 18.
 
-## File yang berubah dari tahap 15a
+## File yang berubah dari tahap 15c
 
-- **baru** `app/Http/Controllers/LaporanController.php`
-- **baru** `tests/Feature/Us15bLaporanBackendTest.php`
-- diubah `routes/web.php`
+- **baru** `app/Models/AuditLog.php`
+- **baru** `app/Services/AuditLogger.php`
+- **baru** `tests/Feature/Us16aAuditLogBackendTest.php`
+- diubah `app/Http/Controllers/AdminController.php`
+- diubah `app/Http/Controllers/AdministratorController.php`
 
 ## Menjalankan
 

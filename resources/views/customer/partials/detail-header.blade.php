@@ -18,6 +18,7 @@
                     <button class="button button-outline" type="submit">{{ $dibandingkan ? '✓ Dibandingkan' : '⇄ Bandingkan' }}</button>
                 </form>
                 <a class="button button-outline" href="{{ route('vendors.bandingkan') }}">Lihat perbandingan</a>
+                @include('customer.partials.lapor', ['jenis' => 'profil', 'id' => $vendor->id_vendor, 'label' => 'Laporkan profil'])
             </div>
         </div>
         <nav class="detail-tabs" aria-label="Detail vendor">

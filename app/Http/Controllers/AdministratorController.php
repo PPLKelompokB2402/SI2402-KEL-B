@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -12,9 +13,12 @@ use Illuminate\View\View;
 /**
  * US-11 — super admin mengelola akun administrator: membuat, mengedit,
  * menonaktifkan/mengaktifkan kembali, dan menghapus. Minimal satu administrator harus tetap aktif.
+ * Setiap perubahan akun administrator tercatat di audit log (US-16).
  */
 class AdministratorController extends Controller
 {
+    public function __construct(private AuditLogger $audit) {}
+
     /** Daftar administrator beserta form pembuatan akun. */
     public function index(): View
     {
@@ -35,8 +39,9 @@ class AdministratorController extends Controller
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], [], ['nama' => 'nama administrator', 'password' => 'kata sandi']);
+        $pelaku = $request->user();
 
-        DB::transaction(function () use ($data): void {
+        DB::transaction(function () use ($data, $pelaku): void {
             $admin = User::create([
                 'nama' => $data['nama'],
                 'email' => $data['email'],
@@ -45,6 +50,7 @@ class AdministratorController extends Controller
                 'status_aktif' => true,
             ]);
             $admin->administrator()->create(['level_admin' => 'operasional']);
+            $this->audit->catat($pelaku, 'admin.dibuat', 'users', $admin->id_user, "Membuat akun administrator {$admin->nama} ({$admin->email}).");
         });
 
         return back()->with('status', 'Akun administrator '.$data['nama'].' berhasil dibuat.');
@@ -72,9 +78,15 @@ class AdministratorController extends Controller
         if (filled($data['password'] ?? null)) {
             $perubahan['password_hash'] = $data['password'];
         }
+        $pelaku = $request->user();
+        $sebelum = "{$user->nama} ({$user->email})";
 
-        DB::transaction(function () use ($user, $perubahan): void {
+        DB::transaction(function () use ($user, $perubahan, $pelaku, $sebelum): void {
             $user->update($perubahan);
+            $this->audit->catat($pelaku, 'admin.diubah', 'users', $user->id_user, sprintf(
+                'Mengubah akun administrator %s menjadi %s (%s)%s.',
+                $sebelum, $user->nama, $user->email, isset($perubahan['password_hash']) ? ' dan mengganti kata sandi' : '',
+            ));
         });
 
         return redirect()->route('super-admin.administrator')->with('status', 'Akun administrator '.$user->nama.' berhasil diperbarui.');
@@ -94,9 +106,13 @@ class AdministratorController extends Controller
         if ($user->status_aktif === $aktif) {
             return back()->with('status', 'Akun administrator '.$user->nama.' sudah '.($aktif ? 'aktif.' : 'nonaktif.'));
         }
+        $pelaku = $request->user();
 
-        DB::transaction(function () use ($user, $aktif): void {
+        DB::transaction(function () use ($user, $aktif, $pelaku): void {
             $user->update(['status_aktif' => $aktif]);
+            $this->audit->catat($pelaku, $aktif ? 'admin.diaktifkan' : 'admin.dinonaktifkan', 'users', $user->id_user, sprintf(
+                '%s akun administrator %s (%s).', $aktif ? 'Mengaktifkan kembali' : 'Menonaktifkan', $user->nama, $user->email,
+            ));
         });
 
         return back()->with('status', 'Akun administrator '.$user->nama.' '.($aktif ? 'diaktifkan kembali.' : 'dinonaktifkan.'));
@@ -110,8 +126,12 @@ class AdministratorController extends Controller
         if ($user->status_aktif && $this->jumlahAdminAktif() <= 1) {
             return back()->withErrors(['hapus' => 'Minimal satu akun administrator harus tetap aktif.']);
         }
+        $pelaku = $request->user();
 
-        DB::transaction(fn () => $user->delete());
+        DB::transaction(function () use ($user, $pelaku): void {
+            $this->audit->catat($pelaku, 'admin.dihapus', 'users', $user->id_user, "Menghapus akun administrator {$user->nama} ({$user->email}).");
+            $user->delete();
+        });
 
         return back()->with('status', 'Akun administrator '.$user->nama.' telah dihapus.');
     }

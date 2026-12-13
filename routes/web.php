@@ -87,6 +87,7 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin'])
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
     // US-15 — laporan pengguna
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
     Route::patch('/laporan/{laporan}', [LaporanController::class, 'update'])->name('laporan.update');
     Route::get('/laporan/{laporan}/bukti', [LaporanController::class, 'bukti'])->name('laporan.bukti');
 });
