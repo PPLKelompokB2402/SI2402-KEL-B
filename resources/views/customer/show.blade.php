@@ -11,6 +11,12 @@
                 <h3 class="subsection-title">Wilayah layanan</h3>
                 <p class="long-copy">{{ $vendor->lokasi_layanan }}</p>
             </section>
+            <section class="detail-panel detail-section" id="ketersediaan">
+                <span class="section-kicker">Jadwal vendor</span>
+                <h2>Kalender ketersediaan</h2>
+                @include('partials.kalender-bulan', ['urlBulan' => fn ($bulan) => route('vendors.show', ['vendor' => $vendor, 'bulan' => $bulan]).'#ketersediaan'])
+                <p class="calendar-disclaimer">{{ \App\Models\KalenderKetersediaan::DISCLAIMER }}</p>
+            </section>
         </div>
     </div>
 @endsection

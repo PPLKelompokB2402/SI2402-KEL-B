@@ -23,4 +23,10 @@ class Pelanggan extends Model
         return $this->belongsTo(User::class, 'id_pelanggan', 'id_user');
     }
 
+    /** US-14 — ulasan yang ditulis pelanggan. */
+    public function ulasan(): HasMany
+    {
+        return $this->hasMany(Ulasan::class, 'id_pelanggan', 'id_pelanggan');
+    }
+
 }

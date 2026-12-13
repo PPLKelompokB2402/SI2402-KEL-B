@@ -919,3 +919,85 @@ button { cursor: pointer; }
 @media (max-width: 640px) { .admin-account-row { flex-wrap: wrap; } .admin-account-name { flex-basis: calc(100% - 60px); } }
 .admin-edit-panel { max-width: 560px; }
 .admin-edit-panel .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* US-12 — kalender ketersediaan */
+.business-switcher { margin-bottom: 16px; }
+.business-switcher label { display: inline-grid; gap: 6px; color: #51656b; font-size: 12px; font-weight: 700; }
+.business-switcher select { min-width: 240px; height: 42px; padding: 0 12px; border: 1px solid #e1e9f0; border-radius: 9px; background: #fff; }
+.calendar-manage-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); gap: 16px; align-items: start; }
+.availability-calendar { display: grid; gap: 12px; }
+.calendar-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.calendar-head strong { color: var(--navy); font-size: 15px; }
+.calendar-nav { display: inline-grid; place-items: center; width: 32px; height: 32px; border: 1px solid #e1e9f0; border-radius: 8px; color: var(--navy); font-size: 18px; background: #fff; }
+.calendar-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+.calendar-dow { padding: 4px 0; color: #899698; font-size: 10px; font-weight: 800; text-align: center; text-transform: uppercase; }
+.calendar-day { min-height: 52px; display: grid; align-content: start; gap: 2px; padding: 6px; border: 1px solid #edf0ec; border-radius: 8px; color: var(--navy); font-size: 12px; font-weight: 700; background: #fff; }
+.calendar-day small { font-size: 9px; font-weight: 800; }
+.calendar-day.kosong { border: 0; background: transparent; }
+.calendar-day.tersedia { border-color: #cfe7da; color: #2f6c5d; background: #edf7f1; }
+.calendar-day.penuh { border-color: #f1d4d2; color: #a14c47; background: #faeded; }
+.calendar-day.lewat { opacity: .45; }
+.calendar-legend { display: flex; flex-wrap: wrap; gap: 14px; color: #5e7075; font-size: 11px; }
+.calendar-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.calendar-legend i { width: 12px; height: 12px; border: 1px solid #dfe5e8; border-radius: 3px; background: #fff; }
+.calendar-legend i.tersedia { border-color: #cfe7da; background: #edf7f1; }
+.calendar-legend i.penuh { border-color: #f1d4d2; background: #faeded; }
+.calendar-disclaimer { margin: 14px 0 0; padding: 10px 12px; border-left: 3px solid #e3b866; border-radius: 6px; color: #7a6135; font-size: 12px; background: #fdf8ec; }
+.status-choice { display: grid; gap: 8px; margin: 0; padding: 0; border: 0; }
+.status-choice legend { margin-bottom: 6px; color: #51656b; font-size: 12px; font-weight: 700; }
+.status-choice .checkbox-line { display: flex; }
+.status-choice input { width: auto; min-height: 0; }
+.detail-content > .detail-section + .detail-section { margin-top: 14px; }
+@media (max-width: 760px) {
+    .calendar-manage-layout { grid-template-columns: 1fr; }
+    .calendar-day { min-height: 40px; padding: 4px; font-size: 11px; }
+    .calendar-day small { display: none; }
+}
+
+/* US-13 — perbandingan vendor */
+.compare-notice { margin: 14px 0; padding: 12px 14px; border: 1px solid #f0dfb8; border-radius: 10px; color: #7a6135; font-size: 13px; font-weight: 700; background: #fdf8ec; }
+.comparison-table thead th { position: relative; vertical-align: top; }
+.comparison-table .wrap-cell { white-space: normal; line-height: 1.55; }
+.compare-selected { display: flex; flex-wrap: wrap; gap: 10px; }
+.compare-chip { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.compare-chip strong { color: var(--navy); font-size: 13px; }
+.compare-chip small { color: var(--muted); font-size: 11px; }
+.compare-chip form { margin: 0; }
+
+/* US-14 — rating & ulasan */
+.review-form-area { margin: 14px 0 6px; }
+.review-form { padding: 14px; border: 1px solid #e6ebef; border-radius: 10px; }
+.review-form > strong { color: var(--navy); font-size: 14px; }
+.review-note { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0; padding: 12px 14px; border-radius: 9px; color: #51656b; font-size: 12px; background: #f5f8f9; }
+.review-note a, .review-note .text-button { color: #176b64; text-decoration: underline; cursor: pointer; }
+.review-note form { margin: 0; }
+.star-input { position: relative; }
+.star-input input { width: 1px; height: 1px; min-height: 0; padding: 0; }
+.detail-header .rating small { color: #8b9bb0; font-weight: 500; }
+
+/* US-15 — laporan pengguna */
+.report-link { color: #8a6b6b; font-size: 11px; font-weight: 700; }
+.portfolio-item .report-details { margin-top: 6px; }
+.portfolio-item .report-popover { left: 0; right: auto; }
+.detail-quick-actions { position: relative; flex-wrap: wrap; }
+.detail-quick-actions .report-details { position: static; }
+.report-status-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.report-status-tabs a { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #e0e8ef; border-radius: 99px; color: #5e7075; font-size: 12px; font-weight: 700; background: #fff; }
+.report-status-tabs a span { padding: 1px 7px; border-radius: 99px; font-size: 10px; background: #eef2f5; }
+.report-status-tabs a.active { border-color: #176c65; color: #fff; background: #176c65; }
+.report-status-tabs a.active span { color: #176c65; background: #fff; }
+.report-rows { display: grid; gap: 12px; }
+.report-row { padding: 15px; border: 1px solid #e6ebef; border-radius: 11px; }
+.report-row-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.report-row-head strong, .report-row-head small { display: block; }
+.report-row-head strong { color: #25334a; font-size: 13px; }
+.report-row-head small { margin-top: 3px; color: #8a9db4; font-size: 11px; }
+.report-detail { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 18px; margin: 12px 0; }
+.report-detail dt { color: #899698; font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; }
+.report-detail dd { margin: 2px 0 0; color: #3f5157; font-size: 12px; overflow-wrap: anywhere; }
+.report-detail a { color: #176b64; font-weight: 700; }
+.report-action-form { display: flex; flex-wrap: wrap; gap: 8px; padding-top: 12px; border-top: 1px solid #edf1f4; }
+.report-action-form select, .report-action-form input { min-height: 40px; padding: 0 10px; border: 1px solid #e1e9f0; border-radius: 8px; background: #fff; }
+.report-action-form input { flex: 1; min-width: 180px; }
+.report-action-form .button { min-height: 40px; padding: 0 14px; font-size: 12px; }
+@media (max-width: 640px) { .report-detail { grid-template-columns: 1fr; } }

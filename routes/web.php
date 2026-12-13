@@ -5,18 +5,35 @@ use App\Http\Controllers\AdministratorController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SuperAdminController;
+use App\Http\Controllers\UlasanController;
+use App\Http\Controllers\VerifikasiEmailController;
 use App\Http\Controllers\VendorPortalController;
 use Illuminate\Support\Facades\Route;
 
 /*
-| Pelanggan (publik) — PBI-04, 05, 06, 14
+| Pelanggan (publik) — PBI-04, 05, 06, US-13
 */
 Route::get('/', [CatalogController::class, 'index'])->name('vendors.index');
 Route::get('/vendors/{vendor}', [CatalogController::class, 'show'])->name('vendors.show');
+Route::get('/bandingkan', [CatalogController::class, 'bandingkan'])->name('vendors.bandingkan');
+Route::post('/bandingkan', [CatalogController::class, 'tambahBanding'])->name('vendors.bandingkan.tambah');
+Route::post('/vendors/{vendor}/bandingkan', [CatalogController::class, 'toggleBanding'])->name('vendors.bandingkan.toggle');
 Route::get('/vendors/{vendor}/portofolio', [CatalogController::class, 'portofolio'])->name('vendors.portofolio');
 Route::get('/vendors/{vendor}/harga', [CatalogController::class, 'harga'])->name('vendors.harga');
+Route::get('/vendors/{vendor}/ulasan', [CatalogController::class, 'ulasan'])->name('vendors.ulasan');
+Route::post('/vendors/{vendor}/ulasan', [UlasanController::class, 'store'])->middleware(['auth:web', 'role:pelanggan'])->name('ulasan.store');
+
+// US-15 — laporan konten mencurigakan (pengguna yang sudah login).
+Route::post('/laporan', [LaporanController::class, 'store'])->middleware(['auth:web', 'throttle:10,1'])->name('laporan.store');
+
+/*
+| Verifikasi email pelanggan — US-14
+*/
+Route::get('/email/verifikasi/{user}/{hash}', [VerifikasiEmailController::class, 'verifikasi'])->middleware(['signed', 'throttle:6,1'])->name('verifikasi.email');
+Route::post('/email/verifikasi/kirim-ulang', [VerifikasiEmailController::class, 'kirimUlang'])->middleware(['auth:web', 'throttle:6,1'])->name('verifikasi.kirim');
 
 Route::get('/media/portofolio/{portofolio}', [MediaController::class, 'portofolio'])->name('media.portofolio');
 Route::get('/media/dokumen/{dokumen}', [MediaController::class, 'dokumen'])->name('media.dokumen');
@@ -41,7 +58,7 @@ Route::post('/super-admin/logout', [AuthController::class, 'superAdminLogout'])-
 
 
 /*
-| Portal vendor — PBI-01, 02, 03, 13
+| Portal vendor — PBI-01, 02, 03, US-12
 */
 Route::prefix('vendor')->name('vendor.')->middleware(['auth:web', 'role:vendor'])->group(function () {
     Route::get('/dashboard', [VendorPortalController::class, 'dashboard'])->name('dashboard');
@@ -53,6 +70,8 @@ Route::prefix('vendor')->name('vendor.')->middleware(['auth:web', 'role:vendor']
     Route::get('/portofolio', [VendorPortalController::class, 'portofolio'])->name('portofolio');
     Route::post('/usaha/{vendor}/portofolio', [VendorPortalController::class, 'simpanPortofolio'])->name('portofolio.simpan');
     Route::delete('/portofolio/{portofolio}', [VendorPortalController::class, 'hapusPortofolio'])->name('portofolio.hapus');
+    Route::get('/kalender', [VendorPortalController::class, 'kalender'])->name('kalender');
+    Route::put('/usaha/{vendor}/kalender', [VendorPortalController::class, 'simpanKalender'])->name('kalender.simpan');
 });
 
 /*
@@ -67,6 +86,10 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin'])
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
+    // US-15 — laporan pengguna
+    Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
+    Route::patch('/laporan/{laporan}', [LaporanController::class, 'update'])->name('laporan.update');
+    Route::get('/laporan/{laporan}/bukti', [LaporanController::class, 'bukti'])->name('laporan.bukti');
 });
 
 /*
