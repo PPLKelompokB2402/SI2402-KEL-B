@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\DokumenLegalitas;
 use App\Models\Vendor;
 use App\Services\AuditLogger;
+use App\Services\StatistikPlatform;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -17,9 +18,10 @@ use Illuminate\View\View;
  */
 class AdminController extends Controller
 {
-    public function dashboard(): View
+    /** US-17 — dashboard statistik platform dan akun berisiko. */
+    public function dashboard(StatistikPlatform $statistik): View
     {
-        return view('admin.dashboard');
+        return view('admin.dashboard', $statistik->data());
     }
 
     public function verifikasi(): View
