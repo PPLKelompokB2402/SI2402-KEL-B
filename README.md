@@ -1,22 +1,24 @@
-# KolaboraEO — Tahap 16b: US-16 bagian 2: Halaman audit log (super admin)
+# KolaboraEO — US-11, US-16, dan US-18
 
-Tampilan daftar audit log untuk super admin.
+Super admin mengelola administrator dan melihat audit log. Administrator menghapus permanen akun vendor yang melanggar atau menipu.
 
 ## Yang ditambahkan pada tahap ini
 
-- AC-05: menu **Audit log** di portal **super admin** (`/super-admin/audit-log`) dan pintasan di Ringkasan super admin. Admin biasa tidak punya menu maupun akses ke halaman ini.
-- Tabel waktu, pelaku, aksi, objek, keterangan; filter per aksi, pencarian pelaku/keterangan, dan paginasi 25 baris.
-- Menampilkan catatan dari semua pelaku: admin (status verifikasi vendor, penghapusan vendor) dan super admin (pengelolaan akun admin).
-- AC-03: halaman hanya baca — tidak ada tombol maupun rute untuk mengubah/menghapus catatan.
+- Menu **Kelola vendor** (`/admin/vendor`): cari akun vendor, lalu halaman konfirmasi berisi data yang ikut terhapus.
+- Konfirmasi: isi alasan (min. 10 karakter) dan ketik ulang email vendor.
+- Akun, semua usaha, portofolio, dokumen legalitas, kalender, ulasan, dan laporan terkait ikut dihapus beserta berkasnya; vendor hilang dari katalog dan tidak bisa login.
+- Tercatat di audit log (US-16). Hanya administrator.
+- Super admin dapat mengelola akun administrator melalui `/super-admin/administrator`.
+- Super admin dapat melihat catatan audit melalui `/super-admin/audit-log`.
 
-## File yang berubah dari tahap 16a
-
-- **baru** `app/Http/Controllers/AuditLogController.php`
-- **baru** `resources/views/super-admin/audit-log.blade.php`
-- **baru** `tests/Feature/Us16bAuditLogFrontendTest.php`
+## File yang berubah dari tahap 17
+- **baru** `app/Http/Controllers/KelolaVendorController.php`
+- **baru** `resources/views/admin/vendor-hapus.blade.php`
+- **baru** `resources/views/admin/vendor.blade.php`
+- **baru** `tests/Feature/Us18HapusVendorTest.php`
 - diubah `public/css/app.css`
-- diubah `resources/views/layouts/super-admin.blade.php`
-- diubah `resources/views/super-admin/dashboard.blade.php`
+- diubah `resources/views/admin/dashboard.blade.php`
+- diubah `resources/views/layouts/admin.blade.php`
 - diubah `routes/web.php`
 
 ## Menjalankan

@@ -40,6 +40,7 @@
                         <span class="avatar">{{ $vendor->user->inisial }}</span>
                         <div><strong>{{ $vendor->nama_usaha }}</strong><small>{{ $vendor->user->nama }} · {{ $vendor->user->email }} · {{ $vendor->status_label }}</small></div>
                         <span class="status-tag ditolak" title="{{ $vendor->laporan_terbuka }} belum selesai ditangani">{{ $vendor->jumlah_laporan }} laporan</span>
+                        <a class="button button-outline" href="{{ route('admin.vendor', ['q' => $vendor->user->email]) }}">Tinjau</a>
                     </div>
                 @empty
                     <p class="muted">Tidak ada vendor yang banyak dilaporkan.</p>
@@ -49,6 +50,7 @@
 
         <div class="admin-shortcuts">
             <a href="{{ route('admin.verifikasi') }}"><span><x-icon name="shield" /></span><strong>Verifikasi vendor</strong><small>Tinjau dokumen legalitas</small></a>
+            <a href="{{ route('admin.vendor') }}"><span><x-icon name="store" /></span><strong>Kelola vendor</strong><small>Hapus akun vendor yang melanggar</small></a>
             <a href="{{ route('admin.laporan') }}"><span><x-icon name="flag" /></span><strong>Laporan pengguna</strong><small>Tinjau konten yang dilaporkan</small></a>
             <a href="{{ route('admin.kategori') }}"><span><x-icon name="briefcase" /></span><strong>Kategori layanan</strong><small>Kelola kategori katalog</small></a>
         </div>

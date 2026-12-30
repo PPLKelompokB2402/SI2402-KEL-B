@@ -6,6 +6,7 @@ use App\Http\Controllers\AuditLogController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CatalogController;
 use App\Http\Controllers\KategoriController;
+use App\Http\Controllers\KelolaVendorController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\MediaController;
 use App\Http\Controllers\SuperAdminController;
@@ -87,10 +88,12 @@ Route::prefix('admin')->name('admin.')->middleware(['auth:admin', 'role:admin'])
     Route::get('/kategori', [KategoriController::class, 'index'])->name('kategori');
     Route::post('/kategori', [KategoriController::class, 'store'])->name('kategori.store');
     Route::patch('/kategori/{kategori}', [KategoriController::class, 'update'])->name('kategori.update');
-    // US-15 — laporan pengguna
     Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan');
     Route::patch('/laporan/{laporan}', [LaporanController::class, 'update'])->name('laporan.update');
     Route::get('/laporan/{laporan}/bukti', [LaporanController::class, 'bukti'])->name('laporan.bukti');
+    Route::get('/vendor', [KelolaVendorController::class, 'index'])->name('vendor');
+    Route::get('/vendor/{user}/hapus', [KelolaVendorController::class, 'konfirmasi'])->name('vendor.hapus');
+    Route::delete('/vendor/{user}', [KelolaVendorController::class, 'destroy'])->name('vendor.destroy');
 });
 
 /*

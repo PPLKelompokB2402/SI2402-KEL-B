@@ -85,6 +85,7 @@ class AdminController extends Controller
             }
         });
 
+
         return redirect()->route('admin.verifikasi')->with('status', 'Status verifikasi '.$vendor->nama_usaha.' diperbarui.');
     }
 

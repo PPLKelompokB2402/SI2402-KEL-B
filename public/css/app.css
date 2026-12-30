@@ -1019,3 +1019,16 @@ button { cursor: pointer; }
 .region-track span { display: block; height: 100%; min-width: 4px; border-radius: inherit; background: #238279; }
 .region-total { color: #131d32; font-size: 13px; text-align: right; }
 @media (max-width: 900px) { .admin-stats-grid { grid-template-columns: 1fr; } }
+
+/* US-18 — hapus akun vendor */
+.button-danger-solid { border: 1px solid #a14c47; color: #fff; background: #a14c47; }
+.button-danger-solid:hover { border-color: #873c38; background: #873c38; }
+.admin-table .button { min-height: 34px; padding: 0 12px; font-size: 11px; white-space: nowrap; }
+.risk-row .button { min-height: 32px; padding: 0 11px; font-size: 11px; }
+.delete-layout { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.delete-item { padding: 12px 0; border-top: 1px solid #edf1f4; }
+.delete-item strong { color: #25334a; font-size: 13px; }
+.delete-item ul { margin: 8px 0 0; padding-left: 18px; color: #5e7075; font-size: 12px; line-height: 1.7; }
+.danger-panel { border-color: #f1d4d2; }
+.danger-panel code { padding: 1px 5px; border-radius: 4px; color: #a14c47; background: #faeded; }
+@media (max-width: 900px) { .delete-layout { grid-template-columns: 1fr; } }
