@@ -76,6 +76,7 @@ class AdminController extends Controller
 
         DB::transaction(function () use ($vendor, $data, $statusLama, $admin, $audit): void {
             $vendor->update(['status_verifikasi' => $data['status_verifikasi']]);
+            // US-16 — perubahan status verifikasi tercatat di audit log.
             if ($statusLama !== $vendor->status_verifikasi) {
                 $audit->catat($admin, 'vendor.status_verifikasi', 'vendor', $vendor->id_vendor, sprintf(
                     'Status verifikasi %s diubah dari %s menjadi %s.',

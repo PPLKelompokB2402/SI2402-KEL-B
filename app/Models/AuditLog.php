@@ -15,8 +15,10 @@ class AuditLog extends Model
     public const AKSI_LABEL = [
         'vendor.status_verifikasi' => 'Status verifikasi vendor',
         'admin.dibuat' => 'Akun admin dibuat',
+        'admin.diubah' => 'Akun admin diubah',
         'admin.dinonaktifkan' => 'Akun admin dinonaktifkan',
         'admin.diaktifkan' => 'Akun admin diaktifkan',
+        'admin.dihapus' => 'Akun admin dihapus',
         'vendor.dihapus' => 'Akun vendor dihapus',
     ];
 

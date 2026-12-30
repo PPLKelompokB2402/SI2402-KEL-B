@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 /**
- * US-16 — administrator melihat daftar audit log (hanya baca; tidak ada rute ubah/hapus).
+ * US-16 — super admin melihat daftar audit log (hanya baca; tidak ada rute ubah/hapus).
  */
 class AuditLogController extends Controller
 {
@@ -18,7 +18,7 @@ class AuditLogController extends Controller
             'q' => ['nullable', 'string', 'max:100'],
         ]);
 
-        return view('admin.audit-log', [
+        return view('super-admin.audit-log', [
             'logs' => AuditLog::with('pelaku')
                 ->when($filter['aksi'] ?? null, fn ($query, $aksi) => $query->where('aksi', $aksi))
                 ->when($filter['q'] ?? null, fn ($query, $q) => $query->where(function ($cari) use ($q) {

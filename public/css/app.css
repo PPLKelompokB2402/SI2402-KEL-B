@@ -913,7 +913,12 @@ button { cursor: pointer; }
 /* US-11 — kelola administrator */
 .admin-form-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; margin-bottom: 18px; }
 .admin-form-actions .category-add-details[open] { flex-basis: 100%; }
-.you-tag { color: #8a9db4; font-size: 11px; font-style: normal; font-weight: 600; }
+.admin-account-row form { margin: 0; }
+.button-danger-solid { border: 1px solid #a14c47; color: #fff; background: #a14c47; }
+.button-danger-solid:hover { border-color: #873c38; background: #873c38; }
+@media (max-width: 640px) { .admin-account-row { flex-wrap: wrap; } .admin-account-name { flex-basis: calc(100% - 60px); } }
+.admin-edit-panel { max-width: 560px; }
+.admin-edit-panel .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 
 /* US-12 — kalender ketersediaan */
 .business-switcher { margin-bottom: 16px; }

@@ -53,8 +53,6 @@
             <a href="{{ route('admin.vendor') }}"><span><x-icon name="store" /></span><strong>Kelola vendor</strong><small>Hapus akun vendor yang melanggar</small></a>
             <a href="{{ route('admin.laporan') }}"><span><x-icon name="flag" /></span><strong>Laporan pengguna</strong><small>Tinjau konten yang dilaporkan</small></a>
             <a href="{{ route('admin.kategori') }}"><span><x-icon name="briefcase" /></span><strong>Kategori layanan</strong><small>Kelola kategori katalog</small></a>
-            <a href="{{ route('admin.administrator') }}"><span><x-icon name="users" /></span><strong>Administrator</strong><small>Buat dan nonaktifkan admin</small></a>
-            <a href="{{ route('admin.audit-log') }}"><span><x-icon name="file" /></span><strong>Audit log</strong><small>Riwayat perubahan data sensitif</small></a>
         </div>
     </section>
 @endsection

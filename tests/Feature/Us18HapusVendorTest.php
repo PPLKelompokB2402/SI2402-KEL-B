@@ -120,7 +120,10 @@ class Us18HapusVendorTest extends KolaboraTestCase
         $log = AuditLog::sole();
         $this->assertSame([$admin->id_user, 'vendor.dihapus', 'users', $this->vendor->id_user], [$log->id_admin, $log->aksi, $log->entitas, $log->id_entitas]);
         $this->assertSame('Menghapus permanen akun vendor Pemilik Penipu (penipu@kolaboraeo.test) beserta usaha: Vendor Penipu. Alasan: Terbukti menipu pelanggan berdasarkan laporan.', $log->keterangan);
-        $this->get('/admin/audit-log')->assertSee('Akun vendor dihapus')->assertSee('Pemilik Penipu');
+        $this->sebagaiSuperAdmin($this->buatSuperAdmin())
+            ->get('/super-admin/audit-log')
+            ->assertSee('Akun vendor dihapus')
+            ->assertSee('Pemilik Penipu');
     }
 
     public function test_ac05_fitur_hapus_vendor_hanya_untuk_administrator(): void
