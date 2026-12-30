@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\DokumenLegalitas;
 use App\Models\Vendor;
+use App\Services\AuditLogger;
+use App\Services\StatistikPlatform;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -16,9 +18,10 @@ use Illuminate\View\View;
  */
 class AdminController extends Controller
 {
-    public function dashboard(): View
+    /** US-17 — dashboard statistik platform dan akun berisiko. */
+    public function dashboard(StatistikPlatform $statistik): View
     {
-        return view('admin.dashboard');
+        return view('admin.dashboard', $statistik->data());
     }
 
     public function verifikasi(): View
@@ -57,7 +60,7 @@ class AdminController extends Controller
         return back()->with('status', 'Hasil pemeriksaan dokumen disimpan.');
     }
 
-    public function ubahStatusVendor(Request $request, Vendor $vendor): RedirectResponse
+    public function ubahStatusVendor(Request $request, Vendor $vendor, AuditLogger $audit): RedirectResponse
     {
         $data = $request->validate([
             'status_verifikasi' => ['required', Rule::in(array_keys(Vendor::STATUS_LABEL))],
@@ -68,9 +71,19 @@ class AdminController extends Controller
             return back()->withErrors(['status_verifikasi' => $alasan]);
         }
 
-        DB::transaction(function () use ($vendor, $data): void {
+        $statusLama = $vendor->status_verifikasi;
+        $admin = $request->user();
+
+        DB::transaction(function () use ($vendor, $data, $statusLama, $admin, $audit): void {
             $vendor->update(['status_verifikasi' => $data['status_verifikasi']]);
+            if ($statusLama !== $vendor->status_verifikasi) {
+                $audit->catat($admin, 'vendor.status_verifikasi', 'vendor', $vendor->id_vendor, sprintf(
+                    'Status verifikasi %s diubah dari %s menjadi %s.',
+                    $vendor->nama_usaha, Vendor::STATUS_LABEL[$statusLama] ?? $statusLama, $vendor->status_label,
+                ));
+            }
         });
+
 
         return redirect()->route('admin.verifikasi')->with('status', 'Status verifikasi '.$vendor->nama_usaha.' diperbarui.');
     }

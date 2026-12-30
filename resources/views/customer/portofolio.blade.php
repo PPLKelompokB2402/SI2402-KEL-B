@@ -18,6 +18,7 @@
                                 <a href="{{ route('media.portofolio', $item) }}" target="_blank" rel="noopener"><div class="portfolio-image" style="--cover: url('{{ route('media.portofolio', $item) }}')"></div></a>
                                 <strong>{{ $item->judul_proyek }}</strong>
                                 @if($item->deskripsi_proyek)<p>{{ $item->deskripsi_proyek }}</p>@endif
+                                @include('customer.partials.lapor', ['jenis' => 'portofolio', 'id' => $item->id_portofolio, 'label' => 'Laporkan portofolio', 'summaryClass' => 'report-link'])
                             </article>
                         @endforeach
                     </div>

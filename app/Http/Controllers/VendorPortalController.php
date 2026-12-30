@@ -253,6 +253,8 @@ class VendorPortalController extends Controller
             'deskripsi_usaha' => ['required', 'string', 'max:3000'],
             'lokasi_layanan' => ['required', 'string', 'max:150'],
             'kisaran_harga' => ['required', 'numeric', 'min:0', 'max:9999999999999'],
+            'spesifikasi_layanan' => ['nullable', 'string', 'max:2000'],
+            'garansi' => ['nullable', 'string', 'max:255'],
             'no_hp' => ['required', 'string', 'max:20', 'regex:/^[0-9+\-\s]{8,20}$/'],
         ]);
     }

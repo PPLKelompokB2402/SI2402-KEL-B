@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Services\AuditLogger;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -11,9 +12,12 @@ use Illuminate\View\View;
 /**
  * US-11 — administrator mengelola akun administrator lain: membuat akun baru serta
  * menonaktifkan/mengaktifkan kembali. Minimal satu administrator harus tetap aktif.
+ * Pembuatan dan perubahan status akun tercatat di audit log (US-16).
  */
 class AdministratorController extends Controller
 {
+    public function __construct(private AuditLogger $audit) {}
+
     public function index(): View
     {
         return view('admin.administrator', [
@@ -44,6 +48,7 @@ class AdministratorController extends Controller
                 'status_aktif' => true,
             ]);
             $admin->administrator()->create(['level_admin' => 'operasional']);
+            $this->audit->catat($pelaku, 'admin.dibuat', 'users', $admin->id_user, "Membuat akun administrator {$admin->nama} ({$admin->email}).");
         });
 
         return back()->with('status', 'Akun administrator '.$data['nama'].' berhasil dibuat.');
@@ -72,6 +77,9 @@ class AdministratorController extends Controller
 
         DB::transaction(function () use ($user, $aktif, $pelaku): void {
             $user->update(['status_aktif' => $aktif]);
+            $this->audit->catat($pelaku, $aktif ? 'admin.diaktifkan' : 'admin.dinonaktifkan', 'users', $user->id_user, sprintf(
+                '%s akun administrator %s (%s).', $aktif ? 'Mengaktifkan kembali' : 'Menonaktifkan', $user->nama, $user->email,
+            ));
         });
 
         return back()->with('status', 'Akun administrator '.$user->nama.' '.($aktif ? 'diaktifkan kembali.' : 'dinonaktifkan.'));

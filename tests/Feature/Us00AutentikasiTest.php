@@ -12,8 +12,9 @@ class Us00AutentikasiTest extends KolaboraTestCase
 {
     public function test_skema_awal_users_dan_sessions(): void
     {
-        $this->assertSame(
-            ['id_user', 'nama', 'email', 'password_hash', 'no_hp', 'role', 'status_aktif', 'created_at'],
+        $this->assertEqualsCanonicalizing(
+            // email_verified_at ditambahkan oleh US-14 (verifikasi akun pelanggan).
+            ['id_user', 'nama', 'email', 'email_verified_at', 'password_hash', 'no_hp', 'role', 'status_aktif', 'created_at'],
             Schema::getColumnListing('users'),
         );
         $this->assertSame(['id_pelanggan', 'alamat', 'foto_profile'], Schema::getColumnListing('pelanggan'));

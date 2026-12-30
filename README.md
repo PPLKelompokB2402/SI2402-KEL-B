@@ -1,29 +1,23 @@
-# KolaboraEO — Tahap 12: US-12 Kalender ketersediaan
+# KolaboraEO — Tahap 18: US-18 Hapus permanen akun vendor
 
-Vendor menandai tanggal Tersedia atau Penuh sebagai gambaran awal bagi pelanggan.
+Administrator menghapus permanen akun vendor yang melanggar atau menipu.
 
 ## Yang ditambahkan pada tahap ini
 
-- Menu **Kalender** di portal vendor (`/vendor/kalender`): tandai satu tanggal atau rentang (maks. 62 hari) sebagai Tersedia/Penuh, atau hapus tandanya.
-- Kalender bulanan tampil di tab Ringkasan halaman detail vendor, dengan navigasi bulan.
-- Hanya pemilik usaha yang dapat mengubah kalendernya (403 untuk vendor lain).
-- Keterangan "bukan konfirmasi pemesanan" tampil di halaman detail dan portal vendor.
-- Tabel baru: `kalender_ketersediaan`.
+- Menu **Kelola vendor** (`/admin/vendor`): cari akun vendor, lalu halaman konfirmasi berisi data yang ikut terhapus.
+- Konfirmasi: isi alasan (min. 10 karakter) dan ketik ulang email vendor.
+- Akun, semua usaha, portofolio, dokumen legalitas, kalender, ulasan, dan laporan terkait ikut dihapus beserta berkasnya; vendor hilang dari katalog dan tidak bisa login.
+- Tercatat di audit log (US-16). Hanya administrator.
 
-## File yang berubah dari tahap 11
+## File yang berubah dari tahap 17
 
-- **baru** `app/Models/KalenderKetersediaan.php`
-- **baru** `app/Support/KalenderBulan.php`
-- **baru** `database/migrations/2026_11_01_000012_create_kalender_ketersediaan_table.php`
-- **baru** `resources/views/partials/kalender-bulan.blade.php`
-- **baru** `resources/views/vendor/kalender.blade.php`
-- **baru** `tests/Feature/Us12KalenderKetersediaanTest.php`
-- diubah `app/Http/Controllers/CatalogController.php`
-- diubah `app/Http/Controllers/VendorPortalController.php`
-- diubah `app/Models/Vendor.php`
+- **baru** `app/Http/Controllers/KelolaVendorController.php`
+- **baru** `resources/views/admin/vendor-hapus.blade.php`
+- **baru** `resources/views/admin/vendor.blade.php`
+- **baru** `tests/Feature/Us18HapusVendorTest.php`
 - diubah `public/css/app.css`
-- diubah `resources/views/customer/show.blade.php`
-- diubah `resources/views/layouts/portal.blade.php`
+- diubah `resources/views/admin/dashboard.blade.php`
+- diubah `resources/views/layouts/admin.blade.php`
 - diubah `routes/web.php`
 
 ## Menjalankan
@@ -32,7 +26,7 @@ Melanjutkan database yang sudah dipakai di tahap sebelumnya (XAMPP/MySQL):
 
 ```bash
 composer install
-php artisan migrate        # menambah tabel/kolom baru tahap ini
+php artisan migrate        # tidak ada migrasi baru di tahap ini
 php artisan serve
 
 php artisan test           # pengujian otomatis

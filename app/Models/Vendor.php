@@ -33,6 +33,8 @@ class Vendor extends Model
         'deskripsi_usaha',
         'lokasi_layanan',
         'kisaran_harga',
+        'spesifikasi_layanan',
+        'garansi',
         'status_verifikasi',
     ];
 
@@ -65,6 +67,18 @@ class Vendor extends Model
     public function kalender(): HasMany
     {
         return $this->hasMany(KalenderKetersediaan::class, 'id_vendor', 'id_vendor')->orderBy('tanggal');
+    }
+
+    /** US-14 — ulasan pelanggan, terbaru di atas. */
+    public function ulasan(): HasMany
+    {
+        return $this->hasMany(Ulasan::class, 'id_vendor', 'id_vendor')->latest('created_at')->latest('id_ulasan');
+    }
+
+    /** US-15 — laporan pengguna terkait usaha ini (profil, portofolio, ulasan). */
+    public function laporan(): HasMany
+    {
+        return $this->hasMany(Laporan::class, 'id_vendor', 'id_vendor');
     }
 
     public function scopeTerverifikasi(Builder $query): Builder

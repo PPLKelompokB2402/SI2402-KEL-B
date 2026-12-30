@@ -107,9 +107,13 @@ class AuthController extends Controller
         Auth::guard('web')->login($user);
         $request->session()->regenerate();
 
+        if ($user->role === User::ROLE_PELANGGAN) {
+            VerifikasiEmailController::kirim($user);
+        }
+
         return $user->role === User::ROLE_VENDOR
             ? redirect()->route('vendor.profil')->with('status', 'Akun vendor dibuat. Lengkapi profil usaha agar dapat diverifikasi.')
-            : redirect()->route('vendors.index')->with('status', 'Akun pelanggan berhasil dibuat.');
+            : redirect()->route('vendors.index')->with('status', 'Akun pelanggan berhasil dibuat. Cek email Anda untuk verifikasi akun agar dapat memberi ulasan.');
     }
 
     public function logout(Request $request): RedirectResponse

@@ -58,10 +58,15 @@
                                     <div class="vendor-title-row"><h3><a href="{{ route('vendors.show', $vendor) }}">{{ $vendor->nama_usaha }}</a></h3></div>
                                     <div class="vendor-meta"><span>⌖ {{ $vendor->lokasi_layanan }}</span></div>
                                     <div class="vendor-card-bottom"><div><small>Mulai dari</small><strong>{{ $vendor->harga_format }}</strong></div><span class="verified-badge">✓ Profil terverifikasi</span></div>
+                                    @php($dipilih = in_array($vendor->id_vendor, $dibandingkan, true))
+                                    <form method="POST" action="{{ route('vendors.bandingkan.toggle', $vendor) }}">@csrf
+                                        <button class="compare-card-control compare-toggle {{ $dipilih ? 'on' : '' }}" type="submit" aria-pressed="{{ $dipilih ? 'true' : 'false' }}"><span class="box"></span>{{ $dipilih ? 'Dibandingkan' : 'Bandingkan' }}</button>
+                                    </form>
                                 </div>
                             </article>
                         @endforeach
                     </div>
+                    @if($dibandingkan)<div class="compare-submit-row"><a class="button button-dark" href="{{ route('vendors.bandingkan') }}">Bandingkan vendor terpilih ({{ count($dibandingkan) }}) →</a></div>@endif
                     <div class="pagination-wrap">{{ $vendors->links() }}</div>
                 @endif
             </div>
