@@ -7,7 +7,7 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 
 /**
- * US-14 — pelanggan terverifikasi memberi rating (1-5) dan komentar; satu ulasan per vendor.
+ * US-14 — pelanggan memberi rating (1-5) dan komentar; satu ulasan per vendor.
  */
 class UlasanController extends Controller
 {
@@ -15,10 +15,6 @@ class UlasanController extends Controller
     {
         abort_unless($vendor->status_verifikasi === Vendor::TERVERIFIKASI, 404);
         $user = $request->user();
-
-        if (! $user->emailTerverifikasi()) {
-            return back()->withErrors(['ulasan' => 'Verifikasi email akun Anda terlebih dahulu untuk memberi ulasan.']);
-        }
 
         $pelanggan = $user->pelanggan()->firstOrCreate([]);
         if ($vendor->ulasan()->where('id_pelanggan', $pelanggan->id_pelanggan)->exists()) {

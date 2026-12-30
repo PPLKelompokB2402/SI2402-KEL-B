@@ -156,7 +156,7 @@ class CatalogController extends Controller
         return back()->with('status', $pesan);
     }
 
-    /** US-14 — siapa yang sedang membuka halaman ulasan: tamu, bukan pelanggan, belum verifikasi, sudah mengulas, atau boleh mengulas. */
+    /** US-14 — siapa yang sedang membuka halaman ulasan: tamu, bukan pelanggan, sudah mengulas, atau boleh mengulas. */
     private function statusUlasan(Request $request, Vendor $vendor): string
     {
         $user = $request->user('web');
@@ -164,7 +164,6 @@ class CatalogController extends Controller
         return match (true) {
             ! $user => 'tamu',
             $user->role !== \App\Models\User::ROLE_PELANGGAN => 'bukan-pelanggan',
-            ! $user->emailTerverifikasi() => 'belum-verifikasi',
             $vendor->ulasan->contains('id_pelanggan', $user->id_user) => 'sudah-mengulas',
             default => 'boleh',
         };

@@ -69,19 +69,16 @@ class Us14RatingUlasanTest extends KolaboraTestCase
         // Vendor tidak boleh mengulas.
         $this->actingAs($this->buatVendor()->user)->post("/vendors/{$vendor->id_vendor}/ulasan", $data)->assertForbidden();
 
-        // Pelanggan belum verifikasi email ditolak dan dapat meminta kirim ulang email.
+        // Pelanggan yang login dapat langsung memberi ulasan tanpa verifikasi email.
         $belum = $this->buatPelanggan();
-        $this->actingAs($belum)->get("/vendors/{$vendor->id_vendor}/ulasan")->assertSee('Verifikasi email akun Anda untuk memberi ulasan');
-        $this->post("/vendors/{$vendor->id_vendor}/ulasan", $data)
-            ->assertSessionHasErrors(['ulasan' => 'Verifikasi email akun Anda terlebih dahulu untuk memberi ulasan.']);
-        $this->post('/email/verifikasi/kirim-ulang')->assertSessionHas('status');
-        Mail::assertSent(VerifikasiEmailMail::class);
-
-        // Pelanggan terverifikasi berhasil.
-        $this->actingAs($this->pelangganTerverifikasi())->get("/vendors/{$vendor->id_vendor}/ulasan")->assertSee('Kirim ulasan');
+        $this->actingAs($belum)->get("/vendors/{$vendor->id_vendor}/ulasan")->assertSee('Kirim ulasan');
         $this->post("/vendors/{$vendor->id_vendor}/ulasan", $data)->assertRedirect("/vendors/{$vendor->id_vendor}/ulasan")
             ->assertSessionHas('status', 'Terima kasih, ulasan Anda telah ditambahkan.');
         $this->assertSame(1, Ulasan::count());
+
+        // Kirim ulang email verifikasi tetap berfungsi.
+        $this->post('/email/verifikasi/kirim-ulang')->assertSessionHas('status');
+        Mail::assertSent(VerifikasiEmailMail::class);
     }
 
     public function test_ac02_rating_1_sampai_5_dan_komentar_tersimpan(): void

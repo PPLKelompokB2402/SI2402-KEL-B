@@ -8,7 +8,7 @@
                 <div class="panel-heading"><div><span class="section-kicker">Cerita pelanggan</span><h2>Ulasan pelanggan</h2></div></div>
                 <div class="review-summary">
                     <div><strong>{{ $vendor->ulasan_count ? number_format($vendor->ulasan_avg_rating, 1, ',', '.') : '–' }}</strong><br><span aria-hidden="true">{{ str_repeat('★', (int) round($vendor->ulasan_avg_rating ?? 0)) }}{{ str_repeat('☆', 5 - (int) round($vendor->ulasan_avg_rating ?? 0)) }}</span></div>
-                    <div><strong>{{ $vendor->ulasan_count }} ulasan</strong><br><small>Rata-rata rating dari pelanggan terverifikasi.</small></div>
+                    <div><strong>{{ $vendor->ulasan_count }} ulasan</strong><br><small>Rata-rata rating dari ulasan pelanggan.</small></div>
                 </div>
 
                 <div class="review-form-area" id="beri-ulasan">
@@ -30,11 +30,6 @@
                             @break
                         @case('bukan-pelanggan')
                             <p class="review-note">Hanya akun pelanggan yang dapat memberi ulasan.</p>
-                            @break
-                        @case('belum-verifikasi')
-                            <div class="review-note">Verifikasi email akun Anda untuk memberi ulasan. Cek kotak masuk email Anda.
-                                <form method="POST" action="{{ route('verifikasi.kirim') }}">@csrf<button class="text-button" type="submit">Kirim ulang email verifikasi</button></form>
-                            </div>
                             @break
                         @case('sudah-mengulas')
                             <p class="review-note">Anda sudah memberi ulasan untuk vendor ini.</p>
